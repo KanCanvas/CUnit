@@ -1,5 +1,6 @@
 import { entropyGeneration } from './entropyGeneration';
 import { generationKey } from './generationKey';
+import fs from "fs";
 
 export const algoritmCUnit = (dataText) => {
     const entropy = entropyGeneration();
@@ -52,6 +53,12 @@ export const algoritmCUnit = (dataText) => {
     for (let j = entropyFirst; j < entropy.length; j++) {
         resultEntropyFirstDataText += entropy[j];
     }
+
+    const data = JSON.parse(fs.readFileSync("./dataCD.json", "utf8"));
+
+    data.dataC = resultEntropyFirstDataText;
+
+    fs.writeFileSync("./dataCD.json", JSON.stringify(data, null, 4), "utf8");
 
     console.log(resultEntropyFirstDataText);
     return resultEntropyFirstDataText;
