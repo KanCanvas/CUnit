@@ -1,10 +1,12 @@
-import { entropyGeneration } from './entropyGeneration';
-import { generationKey } from './generationKey';
+import { entropyGeneration } from './entropyGeneration.js';
+import { generationKey } from './generationKey.js';
 import fs from "fs";
 
 export const algoritmCUnit = (dataText) => {
     const entropy = entropyGeneration();
     const { key1, key2 } = generationKey();
+    console.log("key1:", key1);
+    console.log("key2:", key2);
 
     const entropyFirst = Math.floor(entropy.length / 2);
 
@@ -39,15 +41,21 @@ export const algoritmCUnit = (dataText) => {
         resultDataText += chars[newIndex];
     }
 
+    const key3 = resultDataText.length;
+    console.log("key3:", key3);
+    console.log("entropyLength:", entropy.length);
+
     let resultEntropyFirstDataText = "";
+
     for (let i = 0; i < entropyFirst; i++) {
         resultEntropyFirstDataText += entropy[i];
 
-        if ((i + 1) % 10 === 0) {
+        if ((i + 1) % 10 === 0 && resultDataText.length > 0) {
             resultEntropyFirstDataText += resultDataText[0];
             resultDataText = resultDataText.slice(1);
         }
     }
+
     resultEntropyFirstDataText += resultDataText;
 
     for (let j = entropyFirst; j < entropy.length; j++) {
@@ -57,6 +65,8 @@ export const algoritmCUnit = (dataText) => {
     const data = JSON.parse(fs.readFileSync("./dataCD.json", "utf8"));
 
     data.dataC = resultEntropyFirstDataText;
+    data.key1 = key1;
+    data.key2 = key2;
 
     fs.writeFileSync("./dataCD.json", JSON.stringify(data, null, 4), "utf8");
 

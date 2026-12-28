@@ -1,7 +1,7 @@
 import fs from "fs";
 
 
-export const algoritmDecip = (key1, key2, resultCipher, entropyLength) => {
+export const algoritmDecip = (key1, key2, key3, resultCipher, entropyLength) => {
     const chars = "3gA4O`vzW,BUb!S%9l<NP@Yj^.iE{#GIKyTwRdZm6&D~]5nhpFL'xV2sQ(X)+0_a?qMkf:8$->\\C=tc[J;7H*r|e1u/o}";
 
     console.log("Длина:", chars.length);
@@ -29,21 +29,25 @@ export const algoritmDecip = (key1, key2, resultCipher, entropyLength) => {
 
     let extractedDataText = "";
 
-    const insertedCount = Math.floor(entropyFirst / 10);
-
-    for (let i = 0; i < entropyFirst + insertedCount; i++) {
-        if ((i + 1) % 11 === 0) {
-            extractedDataText += resultDataText[i];
+    for (let i = 0; i < entropyFirst; i++) {
+        if ((i + 1) % 10 === 0 && extractedDataText.length < key3) {
+            extractedDataText += resultDataText[i + 1 + extractedDataText.length];
+        }
+    
+        if (extractedDataText.length === key3) {
+            break;
         }
     }
 
+    extractedDataText += resultDataText.slice(
+        entropyFirst + extractedDataText.length,
+        entropyFirst + key3
+    );
+
     let decryptedDataText = "";
 
-    const mixedLength = entropyFirst + insertedCount;
-    const encryptedDataText = extractedDataText + resultDataText.slice(mixedLength);
-
-    for (let i = 0; i < encryptedDataText.length; i++) {
-        const symbol = encryptedDataText[i];
+    for (let i = 0; i < extractedDataText.length; i++) {
+        const symbol = extractedDataText[i];
 
         const index = chars.indexOf(symbol);
 
@@ -58,7 +62,7 @@ export const algoritmDecip = (key1, key2, resultCipher, entropyLength) => {
     }
 
     console.log("Ожидаемая длина:", encryptedLength);
-    console.log("Восстановленная длина:", encryptedDataText.length);
+    console.log("Восстановленная длина:", decryptedDataText.length);
 
     const data = JSON.parse(fs.readFileSync("./dataCD.json", "utf8"));
 
