@@ -62,11 +62,21 @@ export const algoritmCUnit = (dataText) => {
         resultEntropyFirstDataText += entropy[j];
     }
 
+    const ResKey2Key3 = key2.toFixed(1).replace(".", ",") + key3;
+
+    // Шифрования ключей
+    const keys = {
+        key1: key1,
+        key2key3: ResKey2Key3,
+    }
+
+    // Запись в файл
     const data = JSON.parse(fs.readFileSync("./dataCD.json", "utf8"));
 
     data.dataC = resultEntropyFirstDataText;
     data.key1 = key1;
     data.key2 = key2;
+    data.resKey1Key2 = ResKey2Key3;
 
     fs.writeFileSync("./dataCD.json", JSON.stringify(data, null, 4), "utf8");
 
